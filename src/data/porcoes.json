@@ -1,0 +1,6 @@
+[
+  { "id": "lead-hunter", "titulo": "Lead Hunter", "resumo": "Sistema que fiz pra mim mesmo: acha lead qualificado com os filtros que eu inventei." },
+  { "id": "controles", "titulo": "Controles de PS4 e PS5", "resumo": "Conserto e mexida na bancada." },
+  { "id": "automacao", "titulo": "Automação residencial", "resumo": "Casa que obedece." },
+  { "id": "clp", "titulo": "Simulador de CLP de semáforo", "resumo": "Trabalho de faculdade, em Java." }
+]

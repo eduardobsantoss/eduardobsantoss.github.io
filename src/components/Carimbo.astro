@@ -1,0 +1,19 @@
+---
+// Carimbo provisório em SVG. Sai quando entrar o carimbo desenhado à mão.
+interface Props { texto?: string; miolo?: [string, string]; class?: string }
+const { texto = 'BUTECO DO DUARDO · UBERABA · MG ·', miolo = ['DESDE', '2020'], class: cls } = Astro.props;
+const id = `arco-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class:list={['carimbo', cls]} viewBox="0 0 120 120" aria-hidden="true">
+  <defs><path id={id} d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="3" />
+  <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5" />
+  <text font-family="Courier Prime, monospace" font-weight="700" font-size="10" letter-spacing="1.5" fill="currentColor">
+    <textPath href={`#${id}`}>{texto}</textPath>
+  </text>
+  <text x="60" y="57" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="12" fill="currentColor">{miolo[0]}</text>
+  <text x="60" y="73" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="14" fill="currentColor">{miolo[1]}</text>
+</svg>
+<style>
+  .carimbo { color: var(--vermelho); mix-blend-mode: multiply; pointer-events: none; }
+</style>

@@ -1,0 +1,34 @@
+---
+import '@fontsource/alfa-slab-one/latin-400';
+import '@fontsource/big-shoulders-display/800';
+import '@fontsource/archivo/latin-400';
+import '@fontsource/archivo/latin-600';
+import '@fontsource/courier-prime/latin-400';
+import '@fontsource/courier-prime/latin-700';
+import '../styles/global.css';
+import { url } from '../lib/url';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+// Prévia em subpasta não deve ir pro Google.
+const naoIndexar = import.meta.env.BASE_URL !== '/';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {naoIndexar && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={url('favicon.ico')} />
+    <meta name="theme-color" content="#F3E9D2" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular pro cardápio</a>
+    <slot />
+  </body>
+</html>

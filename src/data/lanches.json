@@ -1,0 +1,12 @@
+[
+  { "id": "pacepoint", "num": 5, "titulo": "PacePoint", "ano": "2025", "resumo": "Cronometragem de corrida em Uberaba. Saiu do WordPress e foi pro React.", "link": "https://pacepoint.com.br/Home" },
+  { "id": "realium", "num": 6, "titulo": "Realium Home Design", "ano": "2025", "resumo": "Móveis planejados, Araxá. Site escuro, que vende pelo olho.", "link": "https://realium.com.br/" },
+  { "id": "soraya", "num": 7, "titulo": "Soraya Batista", "ano": "2025", "resumo": "Fisioterapeuta em Uberaba. 25 anos de consultório numa página.", "link": "https://sorayabatistafisio.com.br/" },
+  { "id": "whybsc", "num": 8, "titulo": "WhyBSC", "ano": "2025", "resumo": "Landing de evento de vendas. Um botão só, e todo mundo acha.", "link": "https://whybsc.com.br/" },
+  { "id": "acervatio", "num": 9, "titulo": "Acervatio", "ano": "2026", "resumo": "Gestão de milhas.", "link": "https://acervatio.vercel.app" },
+  { "id": "regina-zago", "num": 10, "titulo": "Regina Zago", "ano": "2026", "resumo": "Dentista em Uberaba." },
+  { "id": "junia-alves", "num": 11, "titulo": "Júnia Alves", "ano": "2026", "resumo": "Landing page." },
+  { "id": "aurea", "num": 12, "titulo": "Aurea", "ano": "2026", "resumo": "Site institucional e portfólio, em Astro." },
+  { "id": "rio-grande", "num": 13, "titulo": "Rio Grande Piscicultura", "ano": "2023", "resumo": "Site institucional de produtora de tilápia." },
+  { "id": "ilustrana-studio", "num": 14, "titulo": "Ilustrana Studio", "ano": "2022", "resumo": "Portfólio de estúdio criativo. HTML, CSS e JS na unha." }
+]

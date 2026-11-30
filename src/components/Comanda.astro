@@ -1,0 +1,98 @@
+---
+/*
+  COMANDA — versão estática (sem lógica).
+  A lógica (marcar pratos, contar, localStorage, montar mensagem de e-mail,
+  WhatsApp e copiar) é escrita pelo Eduardo, como ilha React.
+  Este markup é o que aparece sem JavaScript e serve de base visual.
+*/
+import { CONTATO } from '../lib/url';
+const assunto = encodeURIComponent('Pedido no Buteco do Duardo');
+---
+<aside class="comanda" id="comanda" aria-labelledby="comanda-titulo">
+  <div class="talao">
+    <header>
+      <p class="casa">Buteco do Duardo</p>
+      <p class="numero">Nº 000127</p>
+    </header>
+    <h2 id="comanda-titulo" class="sr-only">Comanda</h2>
+    <dl class="campos">
+      <div><dt>Mesa</dt><dd class="linha"></dd></div>
+      <div><dt>Garçom</dt><dd>Duardo</dd></div>
+    </dl>
+
+    <table>
+      <thead><tr><th scope="col">Qtd</th><th scope="col">Descrição</th></tr></thead>
+      <tbody>
+        <tr class="vazio"><td></td><td>Marca os pratos no cardápio que eles vêm pra cá.</td></tr>
+        <tr><td></td><td></td></tr>
+        <tr><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="pedir">
+      <p class="pedir-titulo">Pedir a conta</p>
+      <ul>
+        <li><a href={`mailto:${CONTATO.email}?subject=${assunto}`}>Por e-mail</a></li>
+        <li><a href={CONTATO.linkedin} rel="noopener">Pelo LinkedIn</a></li>
+      </ul>
+      <p class="email">{CONTATO.email}</p>
+    </div>
+  </div>
+  <p class="aviso-obra">Em obra: a comanda ainda não anota sozinha.</p>
+</aside>
+
+<!-- barra do celular -->
+<a class="barra-comanda" href="#comanda">
+  <span>Comanda (0)</span><span aria-hidden="true">·</span><span>Pedir a conta</span>
+</a>
+
+<style>
+  .comanda { position: relative; }
+  .talao {
+    background: var(--papel-comanda);
+    font-family: var(--f-maquina);
+    padding: 22px 20px 34px;
+    border-top: 2px dashed var(--tinta);
+    transform: rotate(1.2deg);
+    box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 10px 24px rgba(40, 25, 10, .18);
+    /* borda inferior picotada */
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
+      radial-gradient(circle 6px at 8px 100%, #0000 98%, #000) bottom / 16px 10px repeat-x;
+            mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
+      radial-gradient(circle 6px at 8px 100%, #0000 98%, #000) bottom / 16px 10px repeat-x;
+  }
+  header { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--tinta); padding-bottom: 8px; }
+  .casa { font-family: var(--f-letreiro); font-size: 1rem; text-transform: uppercase; }
+  .numero { color: var(--vermelho); font-weight: 700; }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 14px; }
+  .campos div { display: flex; gap: 6px; align-items: baseline; }
+  .campos dt { font-weight: 700; text-transform: uppercase; font-size: .8rem; }
+  .campos dt::after { content: ':'; }
+  .campos dd { flex: 1; border-bottom: 1px solid var(--tinta); min-height: 1.3em; padding-left: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th { text-align: left; text-transform: uppercase; font-size: .78rem; border-bottom: 2px solid var(--tinta); padding: 4px; }
+  th:first-child { width: 3.2em; border-right: 1px solid var(--tinta); }
+  td { border-bottom: 1px solid rgba(26, 23, 20, .35); padding: 8px 4px; height: 2.4em; vertical-align: top; }
+  td:first-child { border-right: 1px solid var(--tinta); }
+  .vazio td:last-child { color: var(--tinta-suave); font-size: .9rem; }
+  .pedir { margin-top: 18px; }
+  .pedir-titulo { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1; }
+  .pedir ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; }
+  .pedir a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .email { font-size: .9rem; word-break: break-all; }
+  .aviso-obra { font-family: var(--f-maquina); font-size: .85rem; color: var(--tinta-suave); margin-top: 18px; text-align: center; }
+
+  .barra-comanda { display: none; }
+  @media (max-width: 899px) {
+    .barra-comanda {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: flex; justify-content: center; gap: 10px; align-items: center;
+      min-height: 52px; padding: 8px 16px;
+      background: var(--tinta); color: var(--papel);
+      font-family: var(--f-maquina); font-weight: 700; text-decoration: none;
+      border-top: 3px solid var(--vermelho);
+    }
+    .barra-comanda:hover { color: var(--ovo); }
+  }
+  @media print { .barra-comanda, .aviso-obra { display: none; } }
+</style>
