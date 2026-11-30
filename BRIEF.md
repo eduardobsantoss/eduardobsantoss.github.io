@@ -96,38 +96,44 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
 
 Montado a partir do portfólio antigo (`eduardobsantoss/portfolio`, `src/data/projects.ts`) e da lista de repositórios. A ideia é usar as categorias de um cardápio de boteco de verdade, cada uma com um tipo de projeto:
 
-**Pratos** (sistemas grandes, com página de "modo de preparo")
+**Pratos** (sistemas, com página de "modo de preparo")
 
 | Nº | Prato | Coluna da direita | Observação |
 |---|---|---|---|
-| 01 | Sistema GCI, Grupo Ceres Investimentos | sob consulta | Sistema interno. Sem código e sem tela real: só tela mockada ou nenhuma. |
+| 01 | Sistema GCI, Grupo Ceres Investimentos | sob consulta | Sistema interno. **Sem nenhuma tela**, sem código e sem detalhe interno: só o papel do Eduardo e o tipo de trabalho. |
 | 02 | AquárioApp (TCC, IFTM) | 2025 | ESP32 + Firebase + React. Repositório público. |
-| 03 | PacePoint | 2025 | Migração de WordPress para React. Site no ar. |
+| 03 | Sistema Mercatudo | a confirmar | Sistema de loja sob medida. |
+| 04 | Sistema Ilustrana | a confirmar | Sistema de loja sob medida. |
 
 **Lanches** (sites e landing pages de cliente, feitos sob encomenda)
 
 | Nº | Lanche | Ano |
 |---|---|---|
-| 04 | Realium Home Design (móveis planejados, Araxá) | 2025 |
-| 05 | Soraya Batista (fisioterapia, Uberaba) | 2025 |
-| 06 | WhyBSC (landing de evento) | 2025 |
-| 07 | Rio Grande Piscicultura | 2023 |
-| 08 | Ilustrana Studio | 2022 |
-| 09 | Site da Júnia Alves | 2026 |
-| 10 | Aurea (site institucional, Astro) | a confirmar |
+| 05 | PacePoint (cronometragem de corrida; WordPress → React) | 2025 |
+| 06 | Realium Home Design (móveis planejados, Araxá) | 2025 |
+| 07 | Soraya Batista (fisioterapia, Uberaba) | 2025 |
+| 08 | WhyBSC (landing de evento) | 2025 |
+| 09 | Acervatio (gestão de milhas) | a confirmar |
+| 10 | Regina Zago (dentista, Uberaba) | a confirmar |
+| 11 | Júnia Alves | 2026 |
+| 12 | Aurea (site institucional, Astro) | a confirmar |
+| 13 | Rio Grande Piscicultura | 2023 |
+| 14 | Ilustrana Studio | 2022 |
 
-**Porções** (projetos pessoais e de bancada)
+**Porções** (feitos para a casa)
 
+- Lead Hunter: sistema que o Eduardo fez para si mesmo, para achar leads qualificados com filtros próprios.
 - Controles de PS4/PS5 na bancada
 - Automação residencial
 - Simulador de CLP de semáforo (faculdade)
 
-**Saindo do forno** (como prato que "volta semana que vem")
+**Saindo do forno**
 
-- Jogos em andamento (Roblox, Godot)
-- [outros projetos privados, se o Eduardo quiser citar]
+- **Receita da casa (project-sew).** Citar só por cima: um sonho que o Eduardo está correndo atrás agora. **Não dizer gênero, mecânica, nome, engine nem linkar o repositório.** Texto final revisado pelo Eduardo. Sugestão de tom: "Receita da família, ainda no forno. Não adianta perguntar o que é."
 
-**Não entram:** repositórios do trabalho (`portal-cliente-onboarding`, `site-cadastro-gci` e qualquer outro da Ceres), mesmo estando públicos.
+**Não entram:**
+- Repositórios do trabalho: `sistema-minerva-figma`, `portal-cliente-onboarding`, `site-cadastro-gci` e qualquer outro da Ceres.
+- `pirate-battle` (teste para vaga, feito com IA, não agrega) e `church-of-jesus-christ-quiz`.
 
 ---
 
