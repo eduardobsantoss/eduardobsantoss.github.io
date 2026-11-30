@@ -85,6 +85,7 @@ const tx = {
       </nav>
     </header>
 
+    <div class="corpo">
     <div class="mesa" id="conteudo">
       <main class="conteudo">
         <!-- cardápio plastificado -->
@@ -169,10 +170,6 @@ const tx = {
         </section>
       </main>
 
-      <div class="lado">
-        <div class="espeto" aria-hidden="true"></div>
-        <Comanda />
-      </div>
     </div>
 
     <!-- ================= AZULEJO ================= -->
@@ -231,6 +228,15 @@ const tx = {
           </p>
         </footer>
       </div>
+    </div>
+
+    <!-- comanda: acompanha a página inteira no computador -->
+    <div class="trilho">
+      <div class="lado">
+        <div class="espeto" aria-hidden="true"></div>
+        <Comanda />
+      </div>
+    </div>
     </div>
   </div>
 </Base>
@@ -346,13 +352,22 @@ const tx = {
   nav a:hover { text-decoration: underline; text-decoration-color: var(--vermelho); }
 
   /* ---------- mesa: conteúdo + comanda ---------- */
-  .mesa { max-width: 1200px; margin: 0 auto; padding: 36px 16px 64px; display: grid; gap: 56px; }
-  @media (min-width: 1000px) {
-    .mesa { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
-    .lado { position: sticky; top: 40px; }
-  }
+  .corpo { position: relative; display: flex; flex-direction: column; }
+  .corpo > .azulejado { order: 3; }
+  .corpo > .trilho { order: 2; }
+  @media (min-width: 1000px) { .corpo { display: block; } }
+  .mesa { max-width: 1200px; margin: 0 auto; padding: 36px 16px 64px; }
   .conteudo { min-width: 0; display: grid; gap: 72px; }
-  .lado { position: relative; }
+  .trilho { padding: 8px max(16px, calc((100% - 400px) / 2)) 72px; }
+  @media (min-width: 1000px) {
+    /* reserva a coluna da direita e deixa a comanda grudar do cardápio até o rodapé */
+    .corpo .mesa, .corpo .azulejo-miolo { padding-right: calc(16px + 320px + 56px); }
+    .trilho {
+      position: absolute; top: 36px; bottom: 24px; width: 320px; padding: 0; background: none;
+      right: calc(max(0px, (100% - 1200px) / 2) + 16px);
+    }
+    .lado { position: sticky; top: 28px; }
+  }
   .espeto {
     width: 6px; height: 46px; margin: 0 auto -18px; position: relative; z-index: 2;
     background: linear-gradient(90deg, #6c6c6c, #d9d9d9 45%, #5a5a5a);
