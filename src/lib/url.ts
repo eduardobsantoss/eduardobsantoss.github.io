@@ -5,7 +5,7 @@ export function url(caminho = ''): string {
 }
 
 export const CONTATO = {
-  email: 'dudu.bsantos12@gmail.com',
+  email: 'barbosa.eduardosan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/eduardobarbosadossantos/',
   github: 'https://github.com/eduardobsantoss',
   // whatsapp: pendente
