@@ -1,0 +1,531 @@
+---
+/*
+  Rumo A · Parede do boteco
+  A página é a parede; o conteúdo são objetos pregados nela.
+  Texturas reais (CC0 / CC BY-SA) em public/texturas, créditos no rodapé.
+*/
+import '@fontsource/caveat-brush/latin-400';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Comanda from '../components/Comanda.astro';
+import { url, CONTATO } from '../lib/url';
+
+const pratos = (await getCollection('pratos')).sort((a, b) => a.data.num - b.data.num);
+const lanches = (await getCollection('lanches')).sort((a, b) => a.data.num - b.data.num);
+const porcoes = await getCollection('porcoes');
+
+const arquivos = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.{jpg,png,webp}', { eager: true });
+const foto = (nome: string) => arquivos[`../assets/shots/${nome}`]?.default;
+const fotoPrato: Record<string, ImageMetadata | undefined> = {
+  aquarioapp: foto('aquario-dashboard.png'),
+};
+const fotoLanche: Record<string, ImageMetadata | undefined> = {
+  pacepoint: foto('pacepoint.jpg'),
+  realium: foto('realium.jpg'),
+  soraya: foto('soraya-batista.jpg'),
+  whybsc: foto('whybsc.webp'),
+  acervatio: foto('acervatio.jpg'),
+};
+
+const n = (num: number) => String(num).padStart(2, '0');
+// inclinação "aleatória" mas fixa, pra cada objeto ficar torto do seu jeito
+const torto = (i: number, max = 3) => (((i * 37) % 13) / 12 - 0.5) * 2 * max;
+
+const tx = {
+  parede: `url(${url('texturas/parede.webp')})`,
+  azulejo: `url(${url('texturas/azulejo.webp')})`,
+  madeira: `url(${url('texturas/madeira.webp')})`,
+  lousa: `url(${url('texturas/lousa.webp')})`,
+};
+---
+<Base
+  titulo="Buteco do Duardo · Eduardo Barbosa, front-end e UI/UX"
+  descricao="Eduardo Barbosa, front-end e UI/UX em Uberaba, MG. Marque os projetos no cardápio e peça a conta."
+>
+  <div class="cena">
+    <!-- ================= PAREDE DE CIMA ================= -->
+    <header class="topo">
+      <div class="cantos">
+        <div class="pintado">
+          <p class="pintado-tit">Onde</p>
+          <p>Uberaba – MG</p>
+          <p>Atende o Brasil todo, remoto</p>
+        </div>
+        <div class="pintado direita">
+          <p class="pintado-tit">Só chegar</p>
+          <p><a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a></p>
+          <p><a href={CONTATO.linkedin} rel="noopener">LinkedIn</a> · <a href={CONTATO.github} rel="noopener">GitHub</a></p>
+        </div>
+      </div>
+
+      <div class="placa-pendurada" data-pendura>
+        <span class="corrente esq" aria-hidden="true"></span>
+        <span class="corrente dir" aria-hidden="true"></span>
+        <div class="placa">
+          <h1>Buteco do <span>Duardo</span></h1>
+          <p class="placa-desde">desde 2020</p>
+        </div>
+      </div>
+
+      <div class="faixa-pano" data-pendura>
+        <p>Front-end e UI/UX · Eduardo Barbosa · Sob encomenda</p>
+      </div>
+
+      <nav aria-label="Seções">
+        <ul>
+          <li><a href="#pratos">Pratos</a></li>
+          <li><a href="#mural">Lanches</a></li>
+          <li><a href="#porcoes">Porções</a></li>
+          <li><a href="#hoje-tem">Hoje tem</a></li>
+          <li><a href="#a-casa">A casa</a></li>
+          <li><a href="#comanda">Comanda</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="mesa" id="conteudo">
+      <main class="conteudo">
+        <!-- cardápio plastificado -->
+        <section id="pratos" class="cardapio" aria-labelledby="t-pratos" data-pendura style="--r:-0.8deg">
+          <span class="prego p1" aria-hidden="true"></span>
+          <span class="prego p2" aria-hidden="true"></span>
+          <div class="cardapio-miolo">
+            <div class="cardapio-cab">
+              <h2 id="t-pratos">Pratos</h2>
+              <p>sistemas da casa · marca o que quiser provar</p>
+            </div>
+            <ul class="pratos">
+              {pratos.map((p) => {
+                const f = fotoPrato[p.id];
+                return (
+                  <li class="prato">
+                    <label class="marcar">
+                      <input type="checkbox" name="pedido" value={p.id} data-titulo={p.data.titulo} />
+                      <span class="caixa" aria-hidden="true"></span>
+                      <span class="sr-only">Marcar {p.data.titulo} na comanda</span>
+                    </label>
+                    <div class="prato-corpo">
+                      <h3 class="linha">
+                        <span class="num">{n(p.data.num)}</span>
+                        <a href={url(`pratos/${p.id}/`)}>{p.data.titulo}</a>
+                        <span class="pontos" aria-hidden="true"></span>
+                        <span class="coluna">{p.data.coluna}</span>
+                      </h3>
+                      <p>{p.data.resumo}</p>
+                      <p class="acomp"><b>Acompanha:</b> {p.data.acompanha.join(', ')}</p>
+                      <a class="preparo" href={url(`pratos/${p.id}/`)}>Modo de preparo →</a>
+                    </div>
+                    <div class="prato-foto">
+                      {f ? (
+                        <Image src={f} alt={`Tela do ${p.data.titulo}`} widths={[240, 480]} sizes="160px" loading="lazy" />
+                      ) : (
+                        <span class="sem-foto">{p.id === 'sistema-gci' ? 'receita da casa: sem foto' : 'foto chegando'}</span>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        <!-- mural de fotos -->
+        <section id="mural" class="mural" aria-labelledby="t-mural">
+          <div class="pintado-grande">
+            <h2 id="t-mural">Lanches</h2>
+            <p>sites sob encomenda · fotos de quem já passou por aqui</p>
+          </div>
+          <ul class="fotos">
+            {lanches.map((l, i) => {
+              const f = fotoLanche[l.id];
+              return (
+                <li class="polaroid" data-pendura style={`--r:${torto(i, 3.2).toFixed(2)}deg`}>
+                  <span class="tachinha" aria-hidden="true"></span>
+                  <div class="polaroid-foto">
+                    {f ? (
+                      <Image src={f} alt={`Site ${l.data.titulo}`} widths={[320, 560]} sizes="(min-width: 900px) 240px, 45vw" loading="lazy" />
+                    ) : (
+                      <span class="sem-foto">foto chegando</span>
+                    )}
+                  </div>
+                  <div class="legenda">
+                    <label class="marcar mini">
+                      <input type="checkbox" name="pedido" value={l.id} data-titulo={l.data.titulo} />
+                      <span class="caixa" aria-hidden="true"></span>
+                      <span class="sr-only">Marcar {l.data.titulo} na comanda</span>
+                    </label>
+                    <div>
+                      <h3>{l.data.titulo} <span>{l.data.ano}</span></h3>
+                      <p>{l.data.resumo}</p>
+                      {l.data.link && <a href={l.data.link} rel="noopener">ver no ar ↗<span class="sr-only"> ({l.data.titulo})</span></a>}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </main>
+
+      <div class="lado">
+        <div class="espeto" aria-hidden="true"></div>
+        <Comanda />
+      </div>
+    </div>
+
+    <!-- ================= AZULEJO ================= -->
+    <div class="azulejado">
+      <div class="friso" aria-hidden="true"></div>
+      <div class="azulejo-miolo">
+        <div class="duas">
+          <section id="porcoes" class="papel-fita" aria-labelledby="t-porcoes" data-pendura style="--r:-1.6deg">
+            <h2 id="t-porcoes">Porções</h2>
+            <ul>
+              {porcoes.map((p) => <li><b>{p.data.titulo}.</b> {p.data.resumo}</li>)}
+            </ul>
+          </section>
+
+          <section id="hoje-tem" class="lousa" aria-labelledby="t-hoje" data-pendura style="--r:1.2deg">
+            <div class="lousa-quadro">
+              <h2 id="t-hoje">Hoje tem</h2>
+              <dl>
+                <div><dt>Seg a sex</dt><dd>Grupo Ceres Investimentos, front-end e UI/UX</dd></div>
+                <div><dt>Sábado</dt><dd>freela, sob encomenda</dd></div>
+                <div><dt>Domingo</dt><dd>tem pagode. Porém depende.</dd></div>
+              </dl>
+              <p class="giz-pe">Saindo do forno: receita da casa. Não adianta perguntar.</p>
+              <span class="apagador" aria-hidden="true"></span>
+            </div>
+          </section>
+        </div>
+
+        <section id="a-casa" class="casa" aria-labelledby="t-casa">
+          <figure class="polaroid grande" data-pendura style="--r:-2.4deg">
+            <span class="tachinha" aria-hidden="true"></span>
+            <div class="polaroid-foto retrato"><span class="sem-foto">foto do Seu Duardo<br />no balcão</span></div>
+            <figcaption>o dono, em 2026</figcaption>
+          </figure>
+          <div class="papel-fita casa-texto" data-pendura style="--r:.8deg">
+            <h2 id="t-casa">A casa</h2>
+            <p>Abri a casa em 2020, quando entrei em Engenharia de Computação no IFTM. Antes disso já mexia com eletrônica: fiz o técnico no SENAI Uberaba em 2018.</p>
+            <p>Hoje cuido do front-end e do UI/UX de um sistema interno no Grupo Ceres Investimentos. Fora do expediente faço site e sistema sob encomenda, e ainda sobra tempo pra bancada.</p>
+            <dl>
+              <div><dt>Formação</dt><dd>Eng. de Computação, IFTM (2020–2025) · Técnico em Eletrônica, SENAI (2018)</dd></div>
+              <div><dt>Idiomas</dt><dd>Português · Inglês avançado · Espanhol intermediário</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="plaquinhas">
+          <p class="plaquinha" data-pendura style="--r:-2deg">Aceitamos PIX, cartão e proposta de trabalho.</p>
+          <p class="plaquinha vermelha" data-pendura style="--r:1.6deg">Orçamento fiado, só amanhã.</p>
+        </div>
+
+        <footer class="rodape">
+          <p class="pintado-rodape">Buteco do Duardo · Uberaba – MG · desde 2020</p>
+          <p>Bebidas: consulte a geladeira.</p>
+          <p class="creditos">
+            Texturas: parede, azulejo e madeira de Poly Haven (CC0); lousa de JOGOS Public Assets, Wikimedia Commons (CC BY-SA 4.0).
+          </p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import Lenis from 'lenis';
+
+  const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const objetos = document.querySelectorAll<HTMLElement>('[data-pendura]');
+
+  if (!calmo) {
+    // scroll suave
+    const lenis = new Lenis({ lerp: 0.1, anchors: true });
+    const loop = (t: number) => { lenis.raf(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+
+    // objetos "chegam" na parede quando entram na tela
+    document.documentElement.classList.add('anima');
+    const obs = new IntersectionObserver((itens) => {
+      for (const it of itens) {
+        if (it.isIntersecting) { it.target.classList.add('visto'); obs.unobserve(it.target); }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    objetos.forEach((o) => obs.observe(o));
+  }
+</script>
+
+<style define:vars={tx}>
+  :global(body) { background: #9db396; }
+
+  .cena {
+    --f-mao: 'Caveat Brush', 'Comic Sans MS', cursive;
+    --tinta-parede: #23261f;
+    background-color: #a5b99e;
+    background-image: var(--parede);
+    background-size: 640px;
+    overflow-x: clip;
+  }
+
+  /* ---------- objetos: entrada ---------- */
+  [data-pendura] { transform: rotate(var(--r, 0deg)); }
+  :global(html.anima) [data-pendura] {
+    opacity: 0;
+    transform: translateY(-26px) rotate(calc(var(--r, 0deg) + 5deg));
+    transform-origin: 50% 0;
+    transition: opacity .5s ease, transform .9s cubic-bezier(.2, 1.6, .4, 1);
+  }
+  :global(html.anima) [data-pendura]:global(.visto) { opacity: 1; transform: rotate(var(--r, 0deg)); }
+
+  /* ---------- topo ---------- */
+  .topo { max-width: 1200px; margin: 0 auto; padding: 18px 16px 8px; position: relative; }
+  .cantos { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pintado {
+    font-family: var(--f-maquina); font-weight: 700; color: var(--tinta-parede);
+    font-size: .92rem; line-height: 1.35; mix-blend-mode: multiply; opacity: .9;
+  }
+  .pintado a { text-decoration-color: var(--vermelho); }
+  .pintado-tit { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 1.35rem; color: var(--vermelho); letter-spacing: .04em; }
+  .direita { text-align: right; }
+  .direita a { display: inline-block; padding: 4px 0; }
+  @media (max-width: 560px) { .direita { text-align: left; } }
+
+  .placa-pendurada { position: relative; width: fit-content; max-width: 100%; margin: 54px auto 0; }
+  .corrente {
+    position: absolute; top: -54px; width: 3px; height: 58px;
+    background: repeating-linear-gradient(#3b3b3b 0 6px, #8a8a8a 6px 8px, #3b3b3b 8px 12px);
+  }
+  .corrente.esq { left: 18%; transform: rotate(8deg); }
+  .corrente.dir { right: 18%; transform: rotate(-8deg); }
+  .placa {
+    background-color: #a8743f; background-image: var(--madeira); background-size: 300px;
+    background-blend-mode: multiply;
+    padding: 20px clamp(18px, 5vw, 48px) 14px;
+    box-shadow: inset 0 0 0 5px rgba(0,0,0,.35), 0 18px 26px rgba(20, 15, 5, .45);
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--f-letreiro); font-weight: 400; text-transform: uppercase; color: #f3e2b6;
+    font-size: clamp(2.5rem, 10.5vw, 5.4rem); line-height: .9;
+    text-shadow: 3px 3px 0 #1d1006, 0 0 1px #000;
+  }
+  h1 span { display: block; color: var(--ovo); }
+  .placa-desde { font-family: var(--f-mao); color: #f3e2b6; font-size: clamp(1.3rem, 4vw, 1.8rem); margin-top: 4px; }
+
+  .faixa-pano {
+    --r: -1deg;
+    margin: 30px auto 0; max-width: 820px; position: relative;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.12), transparent 8%, transparent 92%, rgba(0,0,0,.12)),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 2px, transparent 2px 5px),
+      #f4ecd8;
+    padding: 12px 24px; text-align: center;
+    box-shadow: 0 10px 16px rgba(20, 15, 5, .25);
+  }
+  .faixa-pano::before, .faixa-pano::after {
+    content: ''; position: absolute; top: 50%; width: 22px; height: 2px; background: #3a2a1a;
+  }
+  .faixa-pano::before { left: -20px; transform: rotate(-20deg); }
+  .faixa-pano::after { right: -20px; transform: rotate(20deg); }
+  .faixa-pano p {
+    font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; color: var(--vermelho);
+    font-size: clamp(1.05rem, 3.6vw, 1.6rem); letter-spacing: .05em;
+  }
+
+  nav { margin-top: 24px; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 1.2rem;
+    color: var(--tinta-parede); text-decoration: none; letter-spacing: .04em; mix-blend-mode: multiply;
+  }
+  nav a::before { content: '→ '; color: var(--vermelho); }
+  nav a:hover { text-decoration: underline; text-decoration-color: var(--vermelho); }
+
+  /* ---------- mesa: conteúdo + comanda ---------- */
+  .mesa { max-width: 1200px; margin: 0 auto; padding: 36px 16px 64px; display: grid; gap: 56px; }
+  @media (min-width: 1000px) {
+    .mesa { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+    .lado { position: sticky; top: 40px; }
+  }
+  .conteudo { min-width: 0; display: grid; gap: 72px; }
+  .lado { position: relative; }
+  .espeto {
+    width: 6px; height: 46px; margin: 0 auto -18px; position: relative; z-index: 2;
+    background: linear-gradient(90deg, #6c6c6c, #d9d9d9 45%, #5a5a5a);
+    border-radius: 3px 3px 0 0;
+  }
+  .espeto::after {
+    content: ''; position: absolute; left: 50%; bottom: -6px; width: 26px; height: 8px; margin-left: -13px;
+    background: #2b2b2b; border-radius: 50%;
+  }
+
+  /* ---------- cardápio plastificado ---------- */
+  .cardapio {
+    position: relative; padding: 10px;
+    background: rgba(255,255,255,.28);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 24px 36px rgba(20, 15, 5, .38);
+  }
+  .cardapio::after { /* brilho do plástico */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(118deg, transparent 22%, rgba(255,255,255,.5) 30%, transparent 40%, transparent 72%, rgba(255,255,255,.22) 78%, transparent 84%);
+  }
+  .prego { position: absolute; top: 18px; width: 12px; height: 12px; border-radius: 50%; z-index: 3; background: radial-gradient(circle at 35% 35%, #eee, #555 70%); box-shadow: 1px 2px 2px rgba(0,0,0,.4); }
+  .prego.p1 { left: 18px; } .prego.p2 { right: 18px; }
+  .cardapio-miolo { background: var(--papel-comanda); padding: 26px clamp(14px, 4vw, 34px) 18px; }
+  .cardapio-cab { border-bottom: 4px double var(--tinta); padding-bottom: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+  .cardapio-cab h2 { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: clamp(2.6rem, 8vw, 3.6rem); line-height: .95; }
+  .cardapio-cab p { font-family: var(--f-maquina); font-size: .92rem; }
+  .pratos { list-style: none; }
+  .prato {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px 10px;
+    padding: 18px 0; border-bottom: 1px dashed rgba(0,0,0,.35);
+  }
+  .prato-foto { grid-column: 2; }
+  .prato-foto:has(.sem-foto) { display: none; }
+  @media (min-width: 640px) {
+    .prato { grid-template-columns: 44px minmax(0, 1fr) 160px; }
+    .prato-foto { grid-column: 3; }
+    .prato-foto:has(.sem-foto) { display: block; }
+  }
+  .prato-foto { max-width: 150px; background: #fff; padding: 6px 6px 14px; box-shadow: 0 4px 10px rgba(0,0,0,.18); transform: rotate(2deg); align-self: start; }
+  .prato-foto img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; width: 100%; }
+  .prato-foto .sem-foto { aspect-ratio: 4 / 3; }
+
+  .marcar { position: relative; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+  .marcar input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .caixa { width: 26px; height: 26px; border: 2px solid var(--tinta); background: #fff; position: relative; }
+  .marcar input:checked + .caixa::after {
+    content: '✗'; position: absolute; left: 1px; top: -15px;
+    font-family: var(--f-mao); font-size: 2.6rem; line-height: 1; color: var(--vermelho);
+  }
+  .marcar input:focus-visible + .caixa { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+
+  .linha {
+    display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding-top: 6px;
+    font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase;
+    font-size: clamp(1.45rem, 4.5vw, 1.9rem); line-height: 1.05;
+  }
+  .linha a { text-decoration: none; }
+  .linha a:hover { text-decoration: underline; text-decoration-color: var(--vermelho); }
+  .num { font-family: var(--f-maquina); font-size: .6em; color: var(--vermelho); }
+  .coluna { font-family: var(--f-maquina); font-size: .6em; text-transform: none; white-space: nowrap; }
+  .acomp { font-size: .92rem; color: var(--tinta-suave); margin-top: 2px; }
+  .preparo { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-maquina); font-weight: 700; }
+
+  .sem-foto {
+    display: grid; place-items: center; text-align: center; padding: 8px;
+    background: repeating-linear-gradient(45deg, #efe9dc 0 8px, #e6dfcf 8px 16px);
+    font-family: var(--f-mao); font-size: 1.15rem; color: var(--tinta-suave); line-height: 1.1;
+  }
+
+  /* ---------- mural ---------- */
+  .pintado-grande { color: var(--tinta-parede); mix-blend-mode: multiply; }
+  .pintado-grande h2 { font-family: var(--f-letreiro); font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: .95; opacity: .88; }
+  .pintado-grande p { font-family: var(--f-maquina); font-weight: 700; }
+  .fotos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 18px; margin-top: 28px; }
+  @media (min-width: 760px) { .fotos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; } }
+
+  .polaroid {
+    position: relative; background: #fbfaf5; padding: 9px 9px 12px;
+    box-shadow: 0 2px 2px rgba(0,0,0,.12), 0 14px 22px rgba(20, 15, 5, .3);
+    transition: box-shadow .3s ease;
+  }
+  :global(html.anima) .polaroid:global(.visto):hover { transform: rotate(0deg) translateY(-4px); transition: transform .35s ease, box-shadow .3s; box-shadow: 0 2px 2px rgba(0,0,0,.12), 0 22px 30px rgba(20, 15, 5, .32); }
+  .tachinha {
+    position: absolute; top: -9px; left: 50%; margin-left: -10px; width: 20px; height: 20px; border-radius: 50%; z-index: 2;
+    background: radial-gradient(circle at 35% 32%, #ff8a7a, var(--vermelho) 55%, #6d120d);
+    box-shadow: 1px 3px 3px rgba(0,0,0,.35);
+  }
+  .polaroid:nth-child(3n+2) .tachinha { background: radial-gradient(circle at 35% 32%, #fff2b0, var(--ovo) 55%, #8a6500); }
+  .polaroid-foto { aspect-ratio: 16 / 11; overflow: hidden; background: #ddd; }
+  .polaroid-foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: saturate(.92) contrast(1.02); }
+  .polaroid-foto .sem-foto { height: 100%; }
+  .legenda { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 4px; margin-top: 8px; align-items: start; }
+  .marcar.mini { width: 44px; height: 44px; margin-left: -8px; }
+  .marcar.mini .caixa { width: 22px; height: 22px; }
+  .legenda h3 { font-family: var(--f-mao); font-weight: 400; font-size: clamp(1.25rem, 3.4vw, 1.55rem); line-height: 1.05; padding-top: 8px; }
+  .legenda h3 span { color: var(--vermelho); font-size: .8em; }
+  .legenda p { font-size: .88rem; line-height: 1.35; }
+  .legenda a { display: inline-flex; align-items: center; min-height: 40px; font-family: var(--f-maquina); font-weight: 700; font-size: .88rem; }
+  @media (max-width: 480px) { .legenda p { display: none; } }
+
+  /* ---------- azulejo ---------- */
+  .azulejado {
+    position: relative;
+    background-color: #eef0ea;
+    background-image:
+      linear-gradient(rgba(120,126,118,.32) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(120,126,118,.32) 2px, transparent 2px),
+      var(--azulejo);
+    background-size: 64px 64px, 64px 64px, 256px 256px;
+  }
+  .friso { height: 22px; background: #2f5d50; box-shadow: 0 3px 0 #23463c, inset 0 2px 0 rgba(255,255,255,.18); }
+  .azulejo-miolo { max-width: 1200px; margin: 0 auto; padding: 56px 16px 32px; display: grid; gap: 64px; }
+
+  .duas { display: grid; gap: 48px; }
+  @media (min-width: 860px) { .duas { grid-template-columns: .9fr 1.1fr; align-items: start; } }
+
+  .papel-fita {
+    position: relative; background: #fffdf7; padding: 26px 22px 22px;
+    box-shadow: 0 2px 2px rgba(0,0,0,.08), 0 14px 22px rgba(20, 15, 5, .22);
+    background-image: repeating-linear-gradient(transparent 0 27px, rgba(70, 110, 170, .18) 27px 28px);
+    background-position: 0 14px;
+  }
+  .papel-fita::before {
+    content: ''; position: absolute; top: -13px; left: 50%; margin-left: -48px; width: 96px; height: 26px;
+    background: rgba(232, 218, 176, .88); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.15);
+  }
+  .papel-fita h2 { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 2.4rem; line-height: 1; }
+  .papel-fita ul { list-style: none; margin-top: 10px; }
+  .papel-fita li { padding: 6px 0; line-height: 1.4; }
+
+  .lousa { padding: 14px; background-color: #5b3a1f; background-image: var(--madeira); background-size: 260px; box-shadow: 0 22px 32px rgba(20, 15, 5, .4); }
+  .lousa-quadro {
+    position: relative; padding: 24px clamp(16px, 4vw, 30px) 46px;
+    background-color: #24312a; background-image: var(--lousa); background-size: cover;
+    box-shadow: inset 0 0 26px rgba(0,0,0,.55);
+    color: #eeeadf; font-family: var(--f-mao);
+    text-shadow: 0 0 1px rgba(255,255,255,.55), 0 0 6px rgba(255,255,255,.12);
+  }
+  .lousa h2 { font-family: var(--f-mao); font-weight: 400; font-size: clamp(2.6rem, 8vw, 3.4rem); text-align: center; line-height: 1; }
+  .lousa dl { margin-top: 14px; font-size: clamp(1.25rem, 3.6vw, 1.5rem); line-height: 1.2; }
+  .lousa dl div { padding: 8px 0; border-bottom: 2px dashed rgba(238, 234, 223, .25); }
+  .lousa dt { color: #f6d56a; }
+  .giz-pe { margin-top: 16px; font-size: 1.15rem; opacity: .85; }
+  .apagador {
+    position: absolute; right: 18px; bottom: -6px; width: 82px; height: 22px;
+    background: linear-gradient(#8a5a35 0 55%, #d9d3c6 55%); box-shadow: 0 4px 6px rgba(0,0,0,.35);
+  }
+
+  .casa { display: grid; gap: 40px; }
+  @media (min-width: 760px) { .casa { grid-template-columns: 240px 1fr; align-items: start; } }
+  .polaroid.grande { max-width: 260px; justify-self: center; }
+  .polaroid-foto.retrato { aspect-ratio: 3 / 4; }
+  .polaroid.grande figcaption { font-family: var(--f-mao); font-size: 1.3rem; text-align: center; margin-top: 8px; }
+  .casa-texto p + p { margin-top: 10px; }
+  .casa-texto p { line-height: 1.55; }
+  .casa-texto dl { margin-top: 16px; border-top: 2px solid var(--tinta); }
+  .casa-texto dl div { padding: 8px 0; border-bottom: 1px dotted var(--tinta); }
+  .casa-texto dt { font-family: var(--f-maquina); font-weight: 700; text-transform: uppercase; font-size: .82rem; }
+
+  .plaquinhas { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .plaquinha {
+    max-width: 300px; padding: 14px 18px; text-align: center;
+    background: #fff8e2; border: 3px solid var(--tinta);
+    font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 1.4rem; line-height: 1.05;
+    box-shadow: 0 10px 16px rgba(20, 15, 5, .25);
+  }
+  .plaquinha.vermelha { color: var(--vermelho); border-color: var(--vermelho); }
+
+  .rodape { text-align: center; font-family: var(--f-maquina); padding-bottom: 72px; }
+  .pintado-rodape { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 1.3rem; }
+  .creditos { font-size: .75rem; color: var(--tinta-suave); margin-top: 18px; max-width: 60ch; margin-inline: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid, [data-pendura] { transition: none !important; }
+  }
+</style>

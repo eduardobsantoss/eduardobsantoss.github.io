@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const ideias = [
+  {
+    t: 'Info prática nos cantos do topo',
+    viu: 'Endereço ("Onde") num canto e horário ("Só chegar") no outro, logo na primeira tela, em letra pequena e firme.',
+    aqui: 'Já entrou no rumo A: "Onde: Uberaba – MG, atende o Brasil todo" e "Só chegar: e-mail, LinkedIn, GitHub". O recrutador acha o contato sem rolar.',
+    status: 'no rumo A',
+  },
+  {
+    t: 'Um letreiro com personalidade',
+    viu: 'O nome é desenhado, ornamentado, com sombra deslocada em outra cor. Ele sozinho já diz que tipo de lugar é.',
+    aqui: 'É o maior ganho possível: o letreiro "Buteco do Duardo" desenhado por você (ou por um letrista) no lugar da Alfa Slab One. No rumo A ele está numa placa de madeira só como marcação.',
+    status: 'precisa do seu desenho',
+  },
+  {
+    t: 'Um objeto-símbolo',
+    viu: 'A cadeira de plástico vermelha aparece recortada, sozinha, e vira o ícone da casa.',
+    aqui: 'Escolher um objeto nosso, fotografado de verdade e recortado: um controle de PS aberto na bancada, um ESP32, um copo americano de palito de dente, a própria comanda espetada. Aparece uma vez no topo e de novo pequeno no rodapé.',
+    status: 'precisa de uma foto',
+  },
+  {
+    t: 'Títulos de cartaz feitos à mão',
+    viu: '"Cardápio", "Reservas", "Aquele bolovo de respeito": letra de pincel, inclinada, com arabesco e estrelinhas em volta.',
+    aqui: 'Os títulos curtos ("Pratos", "Hoje tem", "Pedir a conta") escritos por você com pincel ou caneta, escaneados em SVG. No rumo A a letra de giz e das legendas é uma fonte provisória (Caveat Brush) segurando esse lugar.',
+    status: 'precisa do seu desenho',
+  },
+  {
+    t: 'Fotos de gente e de verdade',
+    viu: 'Pouca foto de produto "limpa"; muito vídeo vertical, gente comendo, o chef, a calçada cheia.',
+    aqui: 'Foto sua de verdade (na bancada, no notebook, numa mesa de boteco), e as telas dos projetos como "fotos de cliente" pregadas no mural, que é o que o rumo A já faz.',
+    status: 'parcial: faltam suas fotos',
+  },
+  {
+    t: 'Recorte com forma que conta algo',
+    viu: 'A foto do chef recortada em forma de ovo, porque a casa é do bolovo.',
+    aqui: 'Polaroid e tela dentro de moldura já cumprem isso. Se quiser mais um, recortar sua foto no formato de uma plaquinha ou de um azulejo.',
+    status: 'opcional',
+  },
+  {
+    t: 'Padrão de azulejo como fundo de seção',
+    viu: 'Grade amarela de azulejo e papel quadriculado alternando com blocos de cor sólida.',
+    aqui: 'Entrou como meia-parede de azulejo real com friso verde, separando a parte de cima (parede descascada) da de baixo.',
+    status: 'no rumo A',
+  },
+  {
+    t: 'Paleta curta e forte',
+    viu: 'Azul, amarelo, vermelho e branco, e só. Tudo bate.',
+    aqui: 'A nossa já é curta: verde da parede, vermelho, amarelo-ovo, madeira, papel. Vale segurar assim e não somar cor nova.',
+    status: 'no rumo A',
+  },
+  {
+    t: 'Rodapé com o nome gigante',
+    viu: 'O nome enorme, vazado, sobre o vídeo do bar cheio, fechando a página.',
+    aqui: 'Fechar com "Buteco do Duardo" grande pintado na parede de azulejo, com o objeto-símbolo do lado.',
+    status: 'próximo passo',
+  },
+];
+
+const nao = [
+  'Faixa rolando com o nome repetido (marquee): é a marca mais reconhecível deles; copiar fica cópia.',
+  'A tipografia ornamentada de circo e as estrelinhas no meio das letras.',
+  'O azul royal com amarelo como cor principal.',
+  'Muito vídeo de Instagram embutido: pesa e foge do objetivo (o recrutador quer ver trabalho e contato).',
+];
+---
+<Base titulo="Referência · Boteco Bolovo · Buteco do Duardo" descricao="O que dá pra aproveitar do site do Boteco Bolovo sem copiar.">
+  <main id="conteudo" class="ref">
+    <p class="voltar"><a href={url('rumo-a/')}>← Ver o rumo A</a></p>
+    <h1>O que dá pra tirar do Bolovo</h1>
+    <p class="intro">
+      Referência: <a href="https://www.botecobolovo.com.br/" rel="noopener">botecobolovo.com.br</a>. A ideia é pegar o
+      <b>princípio</b> de cada coisa, não o desenho. Por isso aqui não tem print do site deles: é lista do que funciona lá e
+      de como isso vira algo nosso.
+    </p>
+
+    <ol class="lista">
+      {ideias.map((i, k) => (
+        <li>
+          <h2><span>{String(k + 1).padStart(2, '0')}</span> {i.t}</h2>
+          <p><b>Lá:</b> {i.viu}</p>
+          <p><b>Aqui:</b> {i.aqui}</p>
+          <p class="status">{i.status}</p>
+        </li>
+      ))}
+    </ol>
+
+    <section class="nao">
+      <h2>O que não pegar</h2>
+      <ul>{nao.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <section class="resumo">
+      <h2>Por que ainda parece IA (e o que resolve)</h2>
+      <p>
+        O que separa o Bolovo de um template não é o layout, é que <b>quase nada ali saiu de uma fonte ou de um componente pronto</b>:
+        o letreiro foi desenhado, os títulos foram pintados, as fotos são da casa. No nosso caso, as três peças que mais mudam
+        a cara do site são, nesta ordem: o letreiro desenhado, uma foto sua e um objeto-símbolo fotografado. O resto o código segura.
+      </p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .ref { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+  .voltar a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-maquina); font-weight: 700; }
+  h1 { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 9vw, 3.8rem); line-height: .95; margin-top: 8px; }
+  .intro { margin-top: 14px; }
+  .lista { list-style: none; margin-top: 28px; border-top: 3px solid var(--tinta); }
+  .lista li { padding: 20px 0; border-bottom: 1px dashed rgba(0,0,0,.35); }
+  .lista h2 { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.05; }
+  .lista h2 span { font-family: var(--f-maquina); color: var(--vermelho); font-size: .65em; }
+  .lista p { margin-top: 6px; }
+  .status {
+    display: inline-block; margin-top: 10px !important; padding: 2px 8px;
+    font-family: var(--f-maquina); font-weight: 700; font-size: .85rem; text-transform: uppercase;
+    border: 2px solid var(--tinta); background: var(--papel-comanda);
+  }
+  .nao, .resumo { margin-top: 40px; }
+  .nao h2, .resumo h2 { font-family: var(--f-categoria); font-weight: 800; text-transform: uppercase; font-size: 2rem; }
+  .nao ul { margin: 10px 0 0 1.2em; }
+  .nao li { margin-top: 6px; }
+  .resumo p { margin-top: 10px; }
+</style>
