@@ -70,16 +70,16 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
 4. **Hoje tem** (quadro de giz)
    Único bloco escuro da página, imitando lousa. Mostra a rotina como "prato do dia":
    ```
-   SEG a SEX ... [trabalho atual]
+   SEG a SEX ... Grupo Ceres Investimentos (front-end e UI/UX)
    SÁBADO ...... freela, sob encomenda
-   DOMINGO ..... fechado. [um detalhe pessoal verdadeiro]
+   DOMINGO ..... tem pagode. Porém depende.
    ```
-   (Detalhe real e atual vale mais que piada inventada.)
+   (O "porém depende" deixa a porta aberta para freela e proposta sem prometer horário.)
 
 ### Verso
 
 5. **A casa** (antes "O cozinheiro")
-   Formato "nossa história", como em cardápio de bar que existe há anos: um parágrafo em primeira pessoa, com uma foto de verdade (não retrato de estúdio). Formação no IFTM, trabalho atual, freelas, idiomas. Termina com algo concreto, não com "apaixonado por tecnologia".
+   Formato "nossa história", como em cardápio de bar que existe há anos: um parágrafo em primeira pessoa, com uma foto de verdade (não retrato de estúdio). Técnico em Eletrônica no SENAI Uberaba (2018), Engenharia de Computação no IFTM (2020–2025), Grupo Ceres Investimentos, freelas, idiomas (inglês avançado, espanhol intermediário). Termina com algo concreto, não com "apaixonado por tecnologia".
 
 6. **Plaquinhas** (rodapé do verso, uma ou duas)
    Placas de aviso de balcão, em caixa com borda. Exemplos de tom (o texto final é do Eduardo):
@@ -89,6 +89,45 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
 
 7. **Comanda**
    Ver §5.
+
+---
+
+## 3.1 Cardápio proposto (rascunho para o Eduardo cortar)
+
+Montado a partir do portfólio antigo (`eduardobsantoss/portfolio`, `src/data/projects.ts`) e da lista de repositórios. A ideia é usar as categorias de um cardápio de boteco de verdade, cada uma com um tipo de projeto:
+
+**Pratos** (sistemas grandes, com página de "modo de preparo")
+
+| Nº | Prato | Coluna da direita | Observação |
+|---|---|---|---|
+| 01 | Sistema GCI, Grupo Ceres Investimentos | sob consulta | Sistema interno. Sem código e sem tela real: só tela mockada ou nenhuma. |
+| 02 | AquárioApp (TCC, IFTM) | 2025 | ESP32 + Firebase + React. Repositório público. |
+| 03 | PacePoint | 2025 | Migração de WordPress para React. Site no ar. |
+
+**Lanches** (sites e landing pages de cliente, feitos sob encomenda)
+
+| Nº | Lanche | Ano |
+|---|---|---|
+| 04 | Realium Home Design (móveis planejados, Araxá) | 2025 |
+| 05 | Soraya Batista (fisioterapia, Uberaba) | 2025 |
+| 06 | WhyBSC (landing de evento) | 2025 |
+| 07 | Rio Grande Piscicultura | 2023 |
+| 08 | Ilustrana Studio | 2022 |
+| 09 | Site da Júnia Alves | 2026 |
+| 10 | Aurea (site institucional, Astro) | a confirmar |
+
+**Porções** (projetos pessoais e de bancada)
+
+- Controles de PS4/PS5 na bancada
+- Automação residencial
+- Simulador de CLP de semáforo (faculdade)
+
+**Saindo do forno** (como prato que "volta semana que vem")
+
+- Jogos em andamento (Roblox, Godot)
+- [outros projetos privados, se o Eduardo quiser citar]
+
+**Não entram:** repositórios do trabalho (`portal-cliente-onboarding`, `site-cadastro-gci` e qualquer outro da Ceres), mesmo estando públicos.
 
 ---
 
@@ -195,7 +234,6 @@ Sem mudanças em relação ao brief anterior: Astro estático, React só na coma
 - [ ] Lista real de pratos (projetos), com ano, stack e para quem foi feito.
 - [ ] E-mail, GitHub, LinkedIn e WhatsApp.
 - [ ] Qual prato é a "especialidade da casa", se algum.
-- [ ] O que entra no "Hoje tem" (trabalho atual e rotina).
 - [ ] Lista final das porções.
 - [ ] Textos das plaquinhas (uma ou duas).
 - [ ] Teste de fontes para categorias e texto corrido.
