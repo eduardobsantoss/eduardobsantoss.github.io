@@ -13,7 +13,7 @@ O brief anterior tinha a *estética* de boteco, mas a *estrutura* de portfólio:
 | Cardápio de boteco de verdade | Como entra no site |
 |---|---|
 | Nome do bar enorme, às vezes com "Bar e Lanchonete" ou "Bar e Mercearia" | Nome do boteco no topo, não "Eduardo Barbosa — Front-end" |
-| Faixa "SOB NOVA DIREÇÃO" ou "REINAUGURAÇÃO" | É literalmente o caso: o portfólio de 2021 foi substituído |
+| "Desde 19XX" embaixo do nome | "Desde 2020", ano em que o Eduardo entrou na Engenharia de Computação |
 | Telefone gigante, "DISK ENTREGA" | Contato logo no topo, em letra grande, sem precisar de "hero" |
 | Itens **numerados** (01, 02, 03…) | Pratos numerados |
 | Linha pontilhada até o preço | Mantém, mas a coluna da direita precisa ter um valor (ver §4) |
@@ -33,9 +33,9 @@ O que **não** tem em cardápio de boteco e deve sair: botões de CTA lado a lad
 
 ## 2. A casa
 
-- **Nome do boteco:** a definir pelo Eduardo. Nome de boteco de verdade é nome de dono, apelido ou lugar. Candidatos no mesmo espírito: *Bar do Dudu*, *Bar e Lanchonete Barbosa*, *Cantinho do Edu*. Evitar trocadilho com programação no nome ("Bar do Código", "Boteco Dev"): é exatamente o que um template faria.
+- **Nome do boteco:** **Buteco do Duardo**. Escrito "Buteco", do jeito que se fala, e "Duardo", como o mineiro mais velho chama: "Seu Duardo". No texto, o dono pode aparecer como "Seu Duardo" uma ou duas vezes; o nome completo (Eduardo Barbosa) aparece no contato e na seção "A casa", para o recrutador não ter dúvida de quem é.
 - **Subtítulo, como em placa de bar:** "Front-end e UI/UX · Uberaba – MG".
-- **Faixa:** "SOB NOVA DIREÇÃO" no lugar de "casa aberta desde 2025". Se quiser data, "Desde 2021" é a data honesta do primeiro portfólio.
+- **Data:** "Desde 2020", embaixo do nome, como em placa de bar. É o ano de entrada na Engenharia de Computação.
 - **Tom:** dono de boteco mineiro falando com cliente. Frase curta, direta, sem slogan. No máximo um "uai" ou "trem" no site inteiro, e só se sair natural no texto do Eduardo.
 
 ---
@@ -47,7 +47,7 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
 ### Frente
 
 1. **Cabeçalho (o letreiro)**
-   Nome do boteco, subtítulo, faixa "Sob nova direção". Logo abaixo, como o "DISK ENTREGA": e-mail e WhatsApp em texto grande e visível. Isto substitui o hero inteiro.
+   "Buteco do Duardo", subtítulo, "Desde 2020". Logo abaixo, como o "DISK ENTREGA": e-mail e WhatsApp em texto grande e visível. Isto substitui o hero inteiro.
    Menu de seções numa linha simples, tipo índice de cardápio: `Pratos · Porções · Hoje tem · A casa · Comanda`. Botão de idioma: "Turn the menu / Virar o cardápio".
 
 2. **Pratos** (antes "Pratos da casa")
@@ -59,7 +59,7 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
        Serve: [para quem foi feito]
        [ver modo de preparo]
    ```
-   Um deles leva a marcação **"ESPECIALIDADE DA CASA"** (sugestão: o TCC ou a fintech, o que o Eduardo mais quiser que leiam).
+   Um deles pode levar a marcação **"ESPECIALIDADE DA CASA"**. Qual prato: a definir pelo Eduardo, ou nenhum.
 
 3. **Porções**
    Itens menores, em lista mais compacta. Pode ter "meia / inteira" quando houver versão resumida (ex.: só um vídeo curto) e completa (repositório).
@@ -70,16 +70,16 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
 4. **Hoje tem** (quadro de giz)
    Único bloco escuro da página, imitando lousa. Mostra a rotina como "prato do dia":
    ```
-   SEG a SEX ... fintech (UI/UX + front)
+   SEG a SEX ... [trabalho atual]
    SÁBADO ...... freela, sob encomenda
-   DOMINGO ..... fechado. Tem pagode.
+   DOMINGO ..... fechado. [um detalhe pessoal verdadeiro]
    ```
-   (O pagode é do texto antigo do próprio Eduardo. Detalhe real vale mais que piada inventada.)
+   (Detalhe real e atual vale mais que piada inventada.)
 
 ### Verso
 
 5. **A casa** (antes "O cozinheiro")
-   Formato "nossa história", como em cardápio de bar que existe há anos: um parágrafo em primeira pessoa, com uma foto de verdade (não retrato de estúdio). Formação no IFTM, fintech, marca freelance, idiomas. Termina com algo concreto, não com "apaixonado por tecnologia".
+   Formato "nossa história", como em cardápio de bar que existe há anos: um parágrafo em primeira pessoa, com uma foto de verdade (não retrato de estúdio). Formação no IFTM, trabalho atual, freelas, idiomas. Termina com algo concreto, não com "apaixonado por tecnologia".
 
 6. **Plaquinhas** (rodapé do verso, uma ou duas)
    Placas de aviso de balcão, em caixa com borda. Exemplos de tom (o texto final é do Eduardo):
@@ -97,8 +97,8 @@ Um cardápio plastificado tem frente e verso. O site segue essa ordem.
 Linha pontilhada que não termina em nada parece enfeite. Num cardápio, ela sempre leva a um número. Opções:
 
 - **Ano do projeto** (recomendado): `....... 2025`. É informação útil, tem cara de preço e não é piada.
-- Tempo de preparo: `....... 6 meses`. Bom para alguns itens, ruim para os contínuos (fintech).
-- "Sob consulta" só na fintech, já que as telas são restritas. Funciona como piada interna para quem conhece cardápio.
+- Tempo de preparo: `....... 6 meses`. Bom para alguns itens, ruim para projetos contínuos.
+- "Sob consulta" em projeto que não pode mostrar tela (código ou dados de empresa). Funciona como piada interna para quem conhece cardápio.
 
 Nunca usar preço em reais: o recrutador não pode achar que é tabela de freela.
 
@@ -110,7 +110,7 @@ Nunca usar preço em reais: o recrutador não pode achar que é tabela de freela
 
 Aparência de talão de comanda de verdade:
 
-- Cabeçalho com o nome do boteco pequeno, **"Nº 000127"** (número fixo ou gerado), "Mesa: ____" e "Garçom: Eduardo".
+- Cabeçalho com o nome do boteco pequeno, **"Nº 000127"** (número fixo ou gerado), "Mesa: ____" e "Garçom: Duardo".
 - Colunas **QTD | DESCRIÇÃO** (sem coluna de valor; ou com o ano, como no cardápio).
 - Os itens entram como se fossem escritos à mão: o "x" e a letra são os traços do Eduardo, o resto em fonte de máquina.
 - Borda inferior **picotada** (serrilhada), não só tracejada.
@@ -192,10 +192,10 @@ Sem mudanças em relação ao brief anterior: Astro estático, React só na coma
 
 ## 10. Pendências
 
-- [ ] Nome do boteco.
+- [ ] Lista real de pratos (projetos), com ano, stack e para quem foi feito.
 - [ ] E-mail, GitHub, LinkedIn e WhatsApp.
-- [ ] Qual prato é a "especialidade da casa".
-- [ ] Nome e ano do sisteminha de loja.
+- [ ] Qual prato é a "especialidade da casa", se algum.
+- [ ] O que entra no "Hoje tem" (trabalho atual e rotina).
 - [ ] Lista final das porções.
 - [ ] Textos das plaquinhas (uma ou duas).
 - [ ] Teste de fontes para categorias e texto corrido.
